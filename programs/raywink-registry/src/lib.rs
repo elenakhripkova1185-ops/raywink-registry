@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 
 // Local fixture ID. No deployment authority or mainnet deployment is implied.
-declare_id!("Gdo2ttV6eZXEPmD6Xwe8yD59eaBariNyfs2BU2QVmbcg");
+declare_id!("FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By");
 
 const DBC: Pubkey = pubkey!("dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN");
 const TOKEN: Pubkey = pubkey!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");

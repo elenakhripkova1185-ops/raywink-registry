@@ -1,6 +1,6 @@
 # Raywink Launch Registry
 
-Local Anchor prototype. No mainnet deployment. The local program address is disposable. No production signer is included.
+Local Anchor prototype. No mainnet deployment. The build targets a Devnet candidate address. No production signer is included.
 
 ## Evidence
 
@@ -23,4 +23,10 @@ bash scripts/verify.sh
 
 The script checks native tests, regenerates and compares the Anchor IDL, builds the stripped SBF binary, runs synthetic LiteSVM transactions and checks DBC SDK layouts and address derivation. Synthetic fixtures exercise the registry in isolation. They do not execute a real DBC launch. No RPC or funded key is needed for tests.
 
-Before release replace the local program ID throughout, regenerate the IDL with the tools/idl helper, rerun tests, validate against actual DBC accounts and transactions, review upgrade authority, deployment budget and security. No automatic integration with the launch form.
+Before mainnet release replace the local program ID throughout, regenerate the IDL with the tools/idl helper, rerun tests, validate against actual DBC accounts and transactions, review upgrade authority, deployment budget and security. No automatic integration with the launch form.
+
+## Devnet candidate
+
+Program address FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By is reserved for testing. Deployment and successful registration are pending. Anchor defaults to local testing.
+
+Local SBF SHA-256 is b24711572d4ab91eb1e570481d28fbf7282d28f3a36156f65d6daa446d015866. The candidate passed 58 LiteSVM tests. For independent acceptance, verify Devnet genesis, executable owner, deployed program bytes and upgrade authority. Then inspect a finalized register_launch transaction and decode its PDA with [Raywink Tools](https://github.com/elenakhripkova1185-ops/raywink-tools). A second registration must fail without changing the record.
