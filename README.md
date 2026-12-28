@@ -51,3 +51,9 @@ Use the temporary ID for these historical addresses. The lease may expire and De
 ## Launch Passport
 
 [Inspect the archived Devnet example](https://raywink.fun/passport) or [reproduce the record checks offline](https://github.com/elenakhripkova1185-ops/raywink-tools#launch-passport). The mainnet directory uses launch records without Registry instructions. The temporary account is historical evidence only. Self-managed deployment remains pending.
+
+## Verification boundaries
+
+[Protocol](https://raywink.fun/protocol) · [Security assumptions](https://raywink.fun/security) · [Whitepaper v1.3](https://raywink.fun/whitepaper)
+
+Native Rust tests and IDL comparison cover the source interface. The layout test checks selected DBC fields against SDK 2.0.0. Use the full local verification procedure above for SBF and simulator evidence. None of those tests establish a live deployment or an independent audit.
