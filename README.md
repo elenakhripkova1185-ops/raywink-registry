@@ -47,3 +47,7 @@ The test used the public Registry source at commit 003318e with the temporary ad
 - Declared buy 10,000,000 lamports
 
 Use the temporary ID for these historical addresses. The lease may expire and Devnet data may be pruned. No mainnet, migration or adoption claims follow from this test.
+
+## Launch Passport
+
+[Inspect the archived Devnet example](https://raywink.fun/passport) or [reproduce the record checks offline](https://github.com/elenakhripkova1185-ops/raywink-tools#launch-passport). The mainnet directory uses launch records without Registry instructions. The temporary account is historical evidence only. Self-managed deployment remains pending.
