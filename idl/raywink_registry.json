@@ -1,0 +1,173 @@
+{
+  "address": "Gdo2ttV6eZXEPmD6Xwe8yD59eaBariNyfs2BU2QVmbcg",
+  "metadata": {
+    "name": "raywink_registry",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "register_launch",
+      "discriminator": [
+        114,
+        114,
+        67,
+        23,
+        41,
+        70,
+        0,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "pool"
+        },
+        {
+          "name": "record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  97,
+                  117,
+                  110,
+                  99,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "declared_buy",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LaunchRecord",
+      "discriminator": [
+        146,
+        240,
+        197,
+        204,
+        6,
+        6,
+        87,
+        75
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Buy",
+      "msg": "Declared first buy outside RLS-1 range"
+    },
+    {
+      "code": 6001,
+      "name": "Mint",
+      "msg": "Mint header does not match RLS-1"
+    },
+    {
+      "code": 6002,
+      "name": "Extension",
+      "msg": "Unsupported mint extension"
+    },
+    {
+      "code": 6003,
+      "name": "Config",
+      "msg": "Unexpected DBC configuration"
+    },
+    {
+      "code": 6004,
+      "name": "Curve",
+      "msg": "Unexpected curve"
+    },
+    {
+      "code": 6005,
+      "name": "Pool",
+      "msg": "Pool association failed"
+    }
+  ],
+  "types": [
+    {
+      "name": "LaunchRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "observed_supply",
+            "type": "u64"
+          },
+          {
+            "name": "creator_declared_buy_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "registered_slot",
+            "type": "u64"
+          },
+          {
+            "name": "registered_at",
+            "type": "i64"
+          },
+          {
+            "name": "migrated_at_registration",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cargo test --locked
+mkdir -p target
+cargo run --locked --manifest-path tools/idl/Cargo.toml > target/generated.json
+cmp idl/raywink_registry.json target/generated.json
+set -eu
+export PATH="$HOME/sbf/rust/bin:$HOME/sbf/llvm/bin:$PATH"
+rustc -V
+cargo build --locked --release --target sbpf-solana-solana > "$HOME/sbf-build.log" 2>&1 || { tail -18 "$HOME/sbf-build.log";exit 1; }
+mkdir -p target/deploy
+llvm-objcopy --strip-all target/sbpf-solana-solana/release/raywink_registry.so target/deploy/raywink_registry.so
+sha256sum target/deploy/raywink_registry.so
+"$HOME/rwsim/bin/python" tests/simulator.py > "$HOME/vm.log" 2>&1 || { head -23 "$HOME/vm.log";exit 1; }
+tail -6 "$HOME/vm.log"
+node tests/layout.cjs

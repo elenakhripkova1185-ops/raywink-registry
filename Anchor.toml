@@ -1,0 +1,5 @@
+[programs.localnet]
+raywink_registry = "Gdo2ttV6eZXEPmD6Xwe8yD59eaBariNyfs2BU2QVmbcg"
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
