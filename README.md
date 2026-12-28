@@ -27,6 +27,23 @@ Before mainnet release replace the local program ID throughout, regenerate the I
 
 ## Devnet candidate
 
-Program address FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By is reserved for testing. Deployment and successful registration are pending. Anchor defaults to local testing.
+Program address FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By is reserved for testing. Self-managed deployment is pending. Anchor defaults to local testing.
 
 Local SBF SHA-256 is b24711572d4ab91eb1e570481d28fbf7282d28f3a36156f65d6daa446d015866. The candidate passed 58 LiteSVM tests. For independent acceptance, verify Devnet genesis, executable owner, deployed program bytes and upgrade authority. Then inspect a finalized register_launch transaction and decode its PDA with [Raywink Tools](https://github.com/elenakhripkova1185-ops/raywink-tools). A second registration must fail without changing the record.
+
+## Temporary Devnet test · 2026-12-28
+
+A temporary 0tx Draft program on Solana Devnet registered a Meteora DBC fixture at slot 538038461. 0tx held upgrade authority for this time-limited deployment. The program bytes matched the local build during testing. The SDK decoded the finalized record. A repeat submission failed in simulation and the record remained unchanged. The self-managed deployment is pending.
+
+- [Deployment](https://explorer.solana.com/tx/3XAkvoCembtyGfKcpWWxkuWTsP256RSebzBPm7scG4CxgML6L5VF4kfpxMyMS3AJ1jjgJG1X1amYQaXawUCPko4c?cluster=devnet)
+- [Configuration](https://explorer.solana.com/tx/4NdkKec15LZYp3SHt2TgauVSwZx1B9MwtYzi2MfVro9MXSWmzmh8kKFADH5B31Lq6VS4gewNmYedJ9cw8pzqT6VF?cluster=devnet)
+- [Pool and first buy](https://explorer.solana.com/tx/2fwvTuXyYQF7W1zSxAsDNcCGnhwtEwMKMNY6mZCRsihHA9fjQC8YStJX2tsx6xZYGTLHTHGRNbMkhzZAgJqYYPVB?cluster=devnet)
+- [Registration](https://explorer.solana.com/tx/34LfNnSRqqy7jas4RfmKLMptY41yru3qKi8umBpBWpexu1aFymPbjNgEDQXEkn95ugNwbARNdmSVyMpV25PkCZXQ?cluster=devnet)
+
+The test used the public Registry source at commit 003318e with the temporary address HUa2RfrWEGs9Pm2nzTsSjopByjk9iq81qCxDLgD2SSp7 substituted in the program, Anchor configuration, IDL and simulator. The verification script targeted sbpfv3-solana-solana. Stripped ELF SHA-256 was 24c494320defe61741eb0e2ca1e082414d373560d581809220f0be2d845a1e8c.
+
+- Mint EBVhNp4Nt4XEUgc8KgPNuHW7WXJXnmcWHrc53RcisXsB
+- Record 3EUswNdG5cwWkN4iTyPRZVedR6wBCXfDxwQ6D2R9tZuv
+- Declared buy 10,000,000 lamports
+
+Use the temporary ID for these historical addresses. The lease may expire and Devnet data may be pruned. No mainnet, migration or adoption claims follow from this test.
