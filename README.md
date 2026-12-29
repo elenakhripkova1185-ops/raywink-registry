@@ -25,7 +25,7 @@ Run from the repository root on Linux with native Rust and Cargo (tested with ru
 ```sh
 python3 -m venv ~/rwsim
 ~/rwsim/bin/pip install solders==0.29.0
-npm install --no-save --ignore-scripts @meteora-ag/dynamic-bonding-curve-sdk@2.0.0 @solana/web3.js@1
+npm install --no-save --ignore-scripts @meteora-ag/dynamic-bonding-curve-sdk@2.0.0 @solana/web3.js@1.99.0
 bash scripts/verify.sh
 ```
 
@@ -66,11 +66,11 @@ Use the temporary ID for these historical addresses. The lease may expire and De
 
 Native Rust tests and IDL comparison cover the source interface. The layout test checks selected DBC fields against SDK 2.0.0. Use the full local verification procedure above for SBF and simulator evidence. None of those tests establish a live deployment or an independent audit.
 
-Source release v0.1.0-devnet · [Apache-2.0](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+Source release v0.2.0-devnet · [Apache-2.0](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
 
 ## Developer evidence
 
-The workflow runs native Rust tests, checks the generated IDL and verifies SDK account layouts. SBF compilation and LiteSVM verification remain separate local checks. No CI job deploys a program.
+The workflow runs native Rust tests, checks the generated IDL and verifies SDK account layouts. It also builds SBF, compares the exact 184176-byte Devnet image digest and executes LiteSVM. See the pinned tool download and checksum in the workflow. Download raywink_registry.so, devnet.json and SHA256SUMS from the release into one directory and run `sha256sum -c SHA256SUMS`. Compare the ELF digest separately to finalized ProgramData using the [public inspector](https://raywink.fun/developers). The release updates verification and packaging only. Program source matches b359762201d6efad8c77f07cbade6c5cca954865. The crate version and IDL remain unchanged. No CI job deploys a program.
 
 [Developer guide](https://raywink.fun/developers) · [Public check history](https://github.com/elenakhripkova1185-ops/raywink-registry/actions/workflows/public-checks.yml)
 

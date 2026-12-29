@@ -1,5 +1,8 @@
 name: Public checks
 on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: public-checks
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -7,16 +10,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.2'
-      - run: cargo test --locked
-      - name: Check generated Anchor interface
+      - name: Install pinned SBF tools and simulator
         run: |
-          cargo run --locked --manifest-path tools/idl/Cargo.toml > target/generated.json
-          cmp idl/raywink_registry.json target/generated.json
-      - run: npm install --no-save --ignore-scripts @meteora-ag/dynamic-bonding-curve-sdk@2.0.0 @solana/web3.js@1.99.0
-      - run: node tests/layout.cjs
+          curl --fail --location --retry 3 https://github.com/anza-xyz/platform-tools/releases/download/v1.59/platform-tools-linux-x86_64.tar.bz2 -o tools.tbz
+          echo "638ec41a63206a612885bfa8622c75f175f02a39d18f37e765b77b19f3bd7e0a  tools.tbz" | sha256sum -c -
+          mkdir -p ~/sbf
+          tar -xjf tools.tbz -C ~/sbf
+          test -x ~/sbf/rust/bin/rustc
+          python3 -m venv ~/rwsim
+          ~/rwsim/bin/pip install solders==0.29.0
+          npm install --no-save --ignore-scripts @meteora-ag/dynamic-bonding-curve-sdk@2.0.0 @solana/web3.js@1.99.0
+      - name: Native tests, IDL, SBF, digest, LiteSVM and DBC layouts
+        run: bash scripts/verify.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: registry-devnet
+          path: |
+            target/deploy/raywink_registry.so
+            devnet.json
+          if-no-files-found: error
