@@ -1,6 +1,14 @@
 # Raywink Launch Registry
 
-Local Anchor prototype. No mainnet deployment. The build targets a Devnet candidate address. No production signer is included.
+## Self-managed Devnet evidence
+
+[Program](https://explorer.solana.com/address/FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By?cluster=devnet) · [Deployment](https://explorer.solana.com/tx/2hmo6SDu2bj7ypYoU9b2V6was9R8kj98VtPaStCEciVQfacpa9K4mKmnMKT5izdhZnKM6cFqTz8WarUf6h68SS3X?cluster=devnet) · [Registration](https://explorer.solana.com/tx/5KbBCxucJb4NdvXAq3z3FRbepyAVZ4pF6UxvYpAbeVegMwPDwdfqBefzJNPVPe6aKiL7867vGvJQ9VcMYRLxCfAc?cluster=devnet) · [Record](https://explorer.solana.com/address/Hy7c8uc46wXPdUXfoAMWGoJDvfdae8vMZHr4TSr47B7z?cluster=devnet) · [Snapshot](devnet.json)
+
+The project Devnet signer deployed the program at slot 538360250 and held upgrade authority at verification. Finalized executable and ProgramData ownership, program linkage and ELF bytes were checked. SHA-256: `021e96ad17326e4f183d46cd7ee8df424d3ccd672939319f4e944f4c28dc8096`.
+
+The same Devnet DBC fixture used in the earlier 0tx experiment was registered under the new program at slot 538360281. The SDK decoded the 171-byte record. Duplicate registration failed in simulation and the record remained unchanged. The declared buy does not prove execution. This is a second registration of one test mint. Mainnet issuance is unchanged.
+
+Experimental Anchor program. No mainnet deployment. The build targets a Devnet address. No production signer is included.
 
 ## Evidence
 
@@ -25,15 +33,15 @@ The script checks native tests, regenerates and compares the Anchor IDL, builds 
 
 Before mainnet release replace the local program ID throughout, regenerate the IDL with the tools/idl helper, rerun tests, validate against actual DBC accounts and transactions, review upgrade authority, deployment budget and security. No automatic integration with the launch form.
 
-## Devnet candidate
+## Devnet program
 
-Program address FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By is reserved for testing. Self-managed deployment is pending. Anchor defaults to local testing.
+Program address FByjKR9Tz82dfdBWVmRv3zm7nJRCYq5eyAJ5mLpSe8By is deployed on Devnet. Anchor defaults to local testing.
 
-Local SBF SHA-256 is b24711572d4ab91eb1e570481d28fbf7282d28f3a36156f65d6daa446d015866. The candidate passed 58 LiteSVM tests. For independent acceptance, verify Devnet genesis, executable owner, deployed program bytes and upgrade authority. Then inspect a finalized register_launch transaction and decode its PDA with [Raywink Tools](https://github.com/elenakhripkova1185-ops/raywink-tools). A second registration must fail without changing the record.
+Local SBF (sbpfv3-solana-solana, 184176 bytes) SHA-256 is 021e96ad17326e4f183d46cd7ee8df424d3ccd672939319f4e944f4c28dc8096. The candidate passed 58 LiteSVM tests. For independent acceptance, verify Devnet genesis, executable owner, deployed program bytes and upgrade authority. Then inspect a finalized register_launch transaction and decode its PDA with [Raywink Tools](https://github.com/elenakhripkova1185-ops/raywink-tools). A second registration must fail without changing the record.
 
 ## Temporary Devnet test · 2026-12-28
 
-A temporary 0tx Draft program on Solana Devnet registered a Meteora DBC fixture at slot 538038461. 0tx held upgrade authority for this time-limited deployment. The program bytes matched the local build during testing. The SDK decoded the finalized record. A repeat submission failed in simulation and the record remained unchanged. The self-managed deployment is pending.
+A temporary 0tx Draft program on Solana Devnet registered a Meteora DBC fixture at slot 538038461. 0tx held upgrade authority for this time-limited deployment. The program bytes matched the local build during testing. The SDK decoded the finalized record. A repeat submission failed in simulation and the record remained unchanged.
 
 - [Deployment](https://explorer.solana.com/tx/3XAkvoCembtyGfKcpWWxkuWTsP256RSebzBPm7scG4CxgML6L5VF4kfpxMyMS3AJ1jjgJG1X1amYQaXawUCPko4c?cluster=devnet)
 - [Configuration](https://explorer.solana.com/tx/4NdkKec15LZYp3SHt2TgauVSwZx1B9MwtYzi2MfVro9MXSWmzmh8kKFADH5B31Lq6VS4gewNmYedJ9cw8pzqT6VF?cluster=devnet)
@@ -50,7 +58,7 @@ Use the temporary ID for these historical addresses. The lease may expire and De
 
 ## Launch Passport
 
-[Inspect the archived Devnet example](https://raywink.fun/passport) or [reproduce the record checks offline](https://github.com/elenakhripkova1185-ops/raywink-tools#launch-passport). The mainnet directory uses launch records without Registry instructions. The temporary account is historical evidence only. Self-managed deployment remains pending.
+[Inspect the archived Devnet example](https://raywink.fun/passport) or [reproduce the record checks offline](https://github.com/elenakhripkova1185-ops/raywink-tools#launch-passport). The mainnet directory uses launch records without Registry instructions. The temporary account is historical evidence only.
 
 ## Verification boundaries
 
@@ -65,3 +73,7 @@ Source release v0.1.0-devnet · [Apache-2.0](LICENSE) · [Security](SECURITY.md)
 The workflow runs native Rust tests, checks the generated IDL and verifies SDK account layouts. SBF compilation and LiteSVM verification remain separate local checks. No CI job deploys a program.
 
 [Developer guide](https://raywink.fun/developers) · [Public check history](https://github.com/elenakhripkova1185-ops/raywink-registry/actions/workflows/public-checks.yml)
+
+## Check the self-managed program
+
+[Evidence JSON](https://raywink.fun/api/evidence) reports a finalized Solana Devnet read of the self-managed program and linked upgradeable loader data account. Compare the program address, program data and upgrade authority with Explorer on Devnet. Unknown is inconclusive. Rebuild and compare the published SHA-256 with the observed bytes. The repository main branch, tagged release and deployed program are separate objects. [Maintainers and reporting](https://raywink.fun/project#contact).
