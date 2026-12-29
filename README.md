@@ -59,3 +59,9 @@ Use the temporary ID for these historical addresses. The lease may expire and De
 Native Rust tests and IDL comparison cover the source interface. The layout test checks selected DBC fields against SDK 2.0.0. Use the full local verification procedure above for SBF and simulator evidence. None of those tests establish a live deployment or an independent audit.
 
 Source release v0.1.0-devnet · [Apache-2.0](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+
+## Developer evidence
+
+The workflow runs native Rust tests, checks the generated IDL and verifies SDK account layouts. SBF compilation and LiteSVM verification remain separate local checks. No CI job deploys a program.
+
+[Developer guide](https://raywink.fun/developers) · [Public check history](https://github.com/elenakhripkova1185-ops/raywink-registry/actions/workflows/public-checks.yml)
