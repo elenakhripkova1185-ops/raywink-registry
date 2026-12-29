@@ -20,7 +20,7 @@ The record captures registration time, slot, supply and migration flag at regist
 
 ## Local verification
 
-Run from the repository root on Linux with native Rust and Cargo (tested with rustc 1.101), Node, Python 3 and Anza platform-tools v1.59 extracted under ~/sbf with rust/bin and llvm/bin. Both Rust lockfiles are included.
+Run from the repository root on Linux with native Rust and Cargo (tested with rustc 1.101), Node, Python 3 and Anza platform-tools v1.59 extracted under ~/sbf with rust/bin and llvm/bin. Both Rust lockfiles are included. For byte equality use an isolated Linux builder with CARGO_HOME set to /home/builder/.cargo before running the script. Rust embeds absolute dependency paths in panic locations. An otherwise equivalent build in a different directory can fail the digest check. Do not change the expected digest.
 
 ```sh
 python3 -m venv ~/rwsim
