@@ -16,6 +16,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.2'
+      - name: Check deployment references
+        run: |
+          node <<'NODE'
+          const e = require('./devnet.json')
+          const read = name => require('fs').readFileSync(name,'utf8')
+          const log = read('CHANGELOG.md')
+          if (e.network !== 'devnet' || !read('README.md').includes(e.program) ||
+              ![e.deploySlot,e.slot,'no mainnet Registry'].every(v => log.includes(v)) ||
+              /self-managed deployment remains pending/i.test(log)) process.exit(1)
+          NODE
       - name: Install pinned SBF tools and simulator
         run: |
           curl --fail --location --retry 3 https://github.com/anza-xyz/platform-tools/releases/download/v1.59/platform-tools-linux-x86_64.tar.bz2 -o tools.tbz
