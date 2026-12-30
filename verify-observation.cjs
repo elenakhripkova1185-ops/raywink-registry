@@ -41,7 +41,7 @@ function verify({tx,accounts}){
 }
 async function live(){
  const c=new Connection('https://api.devnet.solana.com','finalized')
- assert.equal(await c.getGenesisHash(),'EtWTRABZaYq6iMfeYKouRu166VU2xqa1')
+ assert.equal(await c.getGenesisHash(),'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG')
  const tx=await c.getParsedTransaction(sig,{maxSupportedTransactionVersion:0,commitment:'finalized'})
  const accounts=await c.getMultipleAccountsInfoAndContext([e.record,e.pool].map(k=>new PublicKey(k)),'finalized')
  accounts.value=accounts.value.map(x=>({...x,data:[x.data.toString('base64')]}))

@@ -41,6 +41,8 @@ jobs:
           # Match the Cargo source paths embedded in Devnet panic locations.
           sudo install -d -o "$(id -un)" -g "$(id -gn)" /home/builder/.cargo
           CARGO_HOME=/home/builder/.cargo bash scripts/verify.sh
+      - name: Recheck finalized Devnet observation
+        run: node verify-observation.cjs --live
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: registry-devnet
