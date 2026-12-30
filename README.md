@@ -77,3 +77,6 @@ The workflow runs native Rust tests, checks the generated IDL and verifies SDK a
 ## Check the self-managed program
 
 [Evidence JSON](https://raywink.fun/api/evidence) reports a finalized Solana Devnet read of the self-managed program and linked upgradeable loader data account. Compare the program address, program data and upgrade authority with Explorer on Devnet. Unknown is inconclusive. Rebuild and compare the published SHA-256 with the observed bytes. The repository main branch, tagged release and deployed program are separate objects. [Maintainers and reporting](https://raywink.fun/project#contact).
+
+## Independent Devnet observation
+Run node verify-observation.cjs after installing the workflow dependencies. Add --live to fetch finalized Devnet data again. The offline capture contains public account and transaction fields only. This read-only companion binds the pinned registration bytes to the direct DBC creation, signed swap input and receiver net change, then compares the registration and later DBC migration flags. It trusts RPC results, does not verify a destination LP position and changes no deployed program. Missing history or a failed check cannot prove a purchase.

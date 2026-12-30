@@ -15,3 +15,4 @@ echo '021e96ad17326e4f183d46cd7ee8df424d3ccd672939319f4e944f4c28dc8096  target/d
 "$HOME/rwsim/bin/python" tests/simulator.py > "$HOME/vm.log" 2>&1 || { head -23 "$HOME/vm.log";exit 1; }
 tail -6 "$HOME/vm.log"
 node tests/layout.cjs
+node verify-observation.cjs
